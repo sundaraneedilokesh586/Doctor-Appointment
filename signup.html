@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor Appointment System</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:url("https://images.unsplash.com/photo-1580281657527-47f249e8f30a?auto=format&fit=crop&w=1400&q=80") no-repeat center center/cover;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.overlay{
+    position:absolute;
+    height:100%;
+    width:100%;
+    background:rgba(0,80,120,0.6);
+}
+
+.box{
+    position:relative;
+    width:380px;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+    z-index:1;
+}
+
+h2{
+    text-align:center;
+    color:#007bff;
+}
+
+input{
+    width:95%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{ background:#0056b3; }
+
+.link{
+    text-align:center;
+    margin-top:10px;
+    color:#007bff;
+    cursor:pointer;
+}
+
+.msg{
+    margin-top:10px;
+    text-align:center;
+    font-weight:bold;
+}
+.success{color:green;}
+.error{color:red;}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="box">
+
+<!-- SIGN UP -->
+<div id="signupBox">
+    <h2>Create Account</h2>
+    <input type="text" id="su_name" placeholder="Full Name">
+    <input type="email" id="su_email" placeholder="Email">
+    <input type="password" id="su_pass" placeholder="Password">
+    <button onclick="signup()">Sign Up</button>
+    <div class="link" onclick="showLogin()">Already have an account? Login</div>
+    <div id="su_msg" class="msg"></div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginBox" style="display:none">
+    <h2>Sign In</h2>
+    <input type="email" id="li_email" placeholder="Email">
+    <input type="password" id="li_pass" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <div class="link" onclick="showSignup()">New user? Sign Up</div>
+    <div id="li_msg" class="msg"></div>
+</div>
+
+</div>
+
+<script>
+function showLogin(){
+    document.getElementById("signupBox").style.display="none";
+    document.getElementById("loginBox").style.display="block";
+}
+
+function showSignup(){
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("signupBox").style.display="block";
+}
+
+/* SIGN UP */
+function signup(){
+    let name=document.getElementById("su_name").value;
+    let email=document.getElementById("su_email").value;
+    let pass=document.getElementById("su_pass").value;
+    let msg=document.getElementById("su_msg");
+
+    if(name==""||email==""||pass==""){
+        msg.innerHTML="All fields are required";
+        msg.className="msg error";
+        return;
+    }
+
+    if(localStorage.getItem(email)){
+        msg.innerHTML="Account already exists. Please login.";
+        msg.className="msg error";
+        return;
+    }
+
+    let user={
+        name:name,
+        email:email,
+        password:pass
+    };
+
+    localStorage.setItem(email,JSON.stringify(user));
+
+    msg.innerHTML="Account created successfully!";
+    msg.className="msg success";
+
+    setTimeout(showLogin,1500);
+}
+
+/* LOGIN */
+function login(){
+    let email=document.getElementById("li_email").value;
+    let pass=document.getElementById("li_pass").value;
+    let msg=document.getElementById("li_msg");
+
+    let data=localStorage.getItem(email);
+
+    if(!data){
+        msg.innerHTML="No account found. Please sign up.";
+        msg.className="msg error";
+        return;
+    }
+
+    let user=JSON.parse(data);
+
+    if(user.password!==pass){
+        msg.innerHTML="Incorrect password";
+        msg.className="msg error";
+        return;
+    }
+
+    msg.innerHTML="Login successful! Redirecting...";
+    msg.className="msg success";
+
+    setTimeout(()=>{
+        window.location.href="index.html";
+    },1500);
+}
+</script>
+
+</body>
+</html>
